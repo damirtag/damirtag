@@ -48,6 +48,19 @@ export const SilhouetteSvg = ({triggerRef}: SilhouetteSvgProps) => {
         className="pixel block w-full min-h-12 overflow-visible"
         aria-hidden
         >
+        <defs>
+          <pattern id="ridge-snow" width="386" height="128" patternUnits="userSpaceOnUse">
+            <g fill="var(--color-phos-200)">
+              <rect x="19" y="43" width="4" height="4" opacity=".48" />
+              <rect x="126" y="91" width="3" height="3" opacity=".32" />
+              <rect x="203" y="12" width="3" height="3" opacity=".38" />
+              <rect x="317" y="68" width="5" height="5" opacity=".45" />
+            </g>
+          </pattern>
+        </defs>
+        <svg width="2915.6" height="118.4" overflow="hidden">
+          <rect className="ridge-snow" x="-16" y="-128" width="2948" height="248" fill="url(#ridge-snow)" />
+        </svg>
         <path
             id="ridge"
             ref={pathRef}

@@ -172,3 +172,15 @@ a.px-box:active, button.px-box:active {
     fill: none;
     filter: drop-shadow(0 0 6px rgba(52, 215, 123, .5));
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    .ridge-snow { animation: ridge-snow 7s linear infinite; }
+    @keyframes ridge-snow {
+        50% { transform: translate(12px, 64px); }
+        to { transform: translateY(128px); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .silhouette-path { stroke-dashoffset: 0 !important; }
+}

@@ -1,73 +1,41 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { pixels } from "@/shared/lib/pixel";
-
-// Tiny hiker that walks the ridge. Feet sit at (0,0) so it rides the path.
-const HIKER_TOP = ["...HHH..", "..HHHHH.", "...SSSS.", ".bbGGGG.", ".bbGGGGS", "..bGGGG."];
-const LEGS_A = ["...P..P.", "..BB.BB."];
-const LEGS_B = ["....PP..", "....BB.."];
-const HIKER_COLORS = { H: "#6be8a0", S: "#e8b48a", G: "#16bc62", b: "#0e7841", P: "#a3a3a3", B: "#ededed" };
-const PX = 7;
+import { Hiker } from "@/shared/Hiker";
+import { useSite } from "@/shared/Site";
 
 interface SilhouetteSvgProps {
   triggerRef: React.RefObject<HTMLElement | null>;
 }
 
 export const SilhouetteSvg = ({triggerRef}: SilhouetteSvgProps) => {
-  const pathRef = useRef<SVGPathElement>(null);
-
+  const svg = useRef<SVGSVGElement>(null);
+  const { reduced, modal } = useSite();
   useEffect(() => {
-    const path = pathRef.current;
-    const trigger = triggerRef?.current;
-    if (!path || !trigger) return;
-
-    // Hardcode a safe length — avoids getTotalLength() returning 0 before paint
-    const length = 10000;
-    path.style.strokeDasharray = `${length}`;
-    path.style.strokeDashoffset = `${length}`;
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-        if (!entries[0].isIntersecting) return;
-        path.style.transition = "stroke-dashoffset 6s ease";
-        path.style.strokeDashoffset = "0";
-        observer.disconnect();
-        },
-        { threshold: 0.3 }
-    );
-
+    const scene = svg.current!;
+    const trigger = triggerRef.current!;
+    let visible = false;
+    function sync() {
+      if (visible && !document.hidden && !reduced && !modal) scene.unpauseAnimations();
+      else scene.pauseAnimations();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
     observer.observe(trigger);
-  }, [triggerRef]);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [triggerRef, reduced, modal]);
 
   return (
-    <div className="w-full">
-      {/* viewBox height trimmed so the flat baseline lands on the page's bottom edge */}
-      <svg
-        viewBox="0 0 2915.6 118.4"
-        preserveAspectRatio="xMinYMax slice"
-        className="pixel block w-full min-h-12 overflow-visible"
-        aria-hidden
-        >
-        <defs>
-          <pattern id="ridge-snow" width="386" height="128" patternUnits="userSpaceOnUse">
-            <g fill="var(--color-phos-200)">
-              <rect x="19" y="43" width="4" height="4" opacity=".48" />
-              <rect x="126" y="91" width="3" height="3" opacity=".32" />
-              <rect x="203" y="12" width="3" height="3" opacity=".38" />
-              <rect x="317" y="68" width="5" height="5" opacity=".45" />
-            </g>
-          </pattern>
-        </defs>
-        <svg width="2915.6" height="118.4" overflow="hidden">
-          <rect className="ridge-snow" x="-16" y="-128" width="2948" height="248" fill="url(#ridge-snow)" />
-        </svg>
-        <path
-            id="ridge"
-            ref={pathRef}
-            className="silhouette-path"
-            stroke="#34d77b"
-            strokeWidth="3"
-            fill="none"
+    <div className="ridge-wrap">
+      <svg ref={svg} viewBox="0 -64 1450 183" preserveAspectRatio="xMinYMax slice"
+        className="pixel block w-full" aria-hidden>
+        <path id="ridge" stroke="var(--edge)" strokeWidth="3" fill="none"
             d="M1,116.8h118.7c21.6-9.6,26.3-12.9,44.3-22.3c15.3-8,16.9-19.3,20.3-23.4c3.5-4.1,4.8-6,6.5-6.7
     c2.1-0.8,4-2.2,5.5-4c1.4-2,3.4-3.5,5.7-4.5c2-0.6,3.6-1.9,4.8-3.7c0.8-1.5,2.5-4.8,4.8-3.5c1.4,0.7,2.8,1.6,4.1,2.5
     c1.1,0.9,2.1,1.8,3.1,2.6s2.4,1.9,3.2,2s3.4,1.9,4.4,2.2c0.9,0.2,3.6-0.8,4.3-1.3c0.9-0.5,2-0.8,3.1-0.9c0.7,0,1.8-1.2,2.8-1.3
@@ -105,17 +73,17 @@ export const SilhouetteSvg = ({triggerRef}: SilhouetteSvgProps) => {
     c2.4,1.6,5.2,2.3,8,2.3c1.9,0,3.8,0.3,5.6,1.1c2.6,0.6,5.2,0.9,7.8,1c3.9,0.1,7.7,0.9,11.4,2.3c4.8,1.8,7.2,3.3,10.7,3.6
     s8.2,1.1,9.9,2.1l1728.1-0.1"
         ></path>
-        <g className="hiker">
-          <animateMotion dur="60s" repeatCount="indefinite">
+        <path d="M430 45v-70" stroke="var(--muted)" strokeWidth="3" />
+        <path d="M432 -25h19v4h17v16h-17v-4h-19Z" fill="var(--red)" />
+        <g>
+          {!reduced && <animateMotion dur="62s" repeatCount="indefinite">
             <mpath href="#ridge" />
-          </animateMotion>
-          <g transform={`translate(${-4 * PX} ${-8 * PX - 1.5})`}>
-            {pixels(HIKER_TOP, HIKER_COLORS, PX)}
-            <g className="px-walk-a">{pixels(LEGS_A, HIKER_COLORS, PX, 0, 6 * PX)}</g>
-            <g className="px-walk-b">{pixels(LEGS_B, HIKER_COLORS, PX, 0, 6 * PX)}</g>
+          </animateMotion>}
+          <g transform={reduced ? "translate(336 30) scale(4)" : "translate(-16 -33) scale(4)"}>
+            <Hiker />
           </g>
         </g>
-    </svg>
+      </svg>
     </div>
-    )
-}
+  );
+};

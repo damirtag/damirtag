@@ -1,0 +1,74 @@
+.gear {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1;
+  user-select: none;
+  color: var(--muted);
+}
+.gear-model {
+  position: absolute;
+  top: -1%;
+  left: 3%;
+  width: 94%;
+  aspect-ratio: 1;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.gear-model:active { cursor: grabbing; transform: none; }
+.gear-model:has(.gear-photo) { cursor: pointer; }
+.gear-model > * { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gear-dial { color: color-mix(in srgb, var(--accent) 46%, var(--bg)); }
+.gear-photo { background: url("/assets/carabiner.webp") no-repeat left / 200% 100%; transform: translateX(-4%) rotate(15deg); }
+.gear-pointer { color: var(--accent); opacity: .7; transition: opacity .2s; }
+.gear-model:active .gear-pointer { opacity: .25; }
+.gear-id, .gear-reset, .gear-gate { position: absolute; }
+.gear-id {
+  top: 2%;
+  left: 4%;
+  letter-spacing: .09em;
+  font: clamp(14px, 4cqi, 18px)/1 var(--terminal);
+  pointer-events: none;
+}
+.gear-id b { color: var(--accent); font-weight: 400; }
+.gear-reset {
+  top: calc(4% - 22px);
+  right: calc(8.2% - 22px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.gear-reset svg { transition: transform .25s; }
+.gear-reset:hover svg { transform: rotate(-35deg); }
+.gear-gate {
+  left: 4%;
+  top: calc(55.4% - 34px);
+  min-height: 44px;
+  font: clamp(14px, 3.65cqi, 17px)/1 var(--terminal);
+  text-transform: uppercase;
+  letter-spacing: .025em;
+  text-shadow: 1px 1px var(--bg);
+}
+.gear-gate span { color: var(--accent); }
+.gear figcaption {
+  position: absolute;
+  bottom: calc(4% - 22px);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4.5cqi;
+  font: clamp(11px, 3cqi, 13px)/1 var(--mono);
+}
+.gear figcaption > * { display: inline-flex; align-items: center; gap: 1.4cqi; min-height: 44px; }
+.gear figcaption svg { color: var(--accent); }
+.gear figcaption button { color: var(--soft); }
+.gear button:not(.gear-model):is(:hover,:focus-visible) { color: var(--bright); }
+.gear:has(button:is(:hover,:focus-visible):not(:active)) .gear-pointer { opacity: 1; }
+@container (width < 350px) {
+  .gear figcaption { gap: 2.7cqi; }
+  .gear figcaption svg { width: 14px; }
+  .gear-gate { text-align: left; top: calc(55.4% - 39px); }
+  .gear-gate span { display: block; }
+}

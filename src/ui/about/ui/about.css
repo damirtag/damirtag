@@ -1,0 +1,37 @@
+#about { display: grid; grid-template-columns: 1.15fr 1fr; gap: 7%; align-items: center; }
+.intro p:not(.section-label) { color: var(--soft); max-width: 56ch; }
+.intro p + p { margin-top: 18px; }
+.intro summary { color: var(--muted); font-size: 14px; min-height: 44px; line-height: 2; padding-block: 9px; list-style: none; }
+.intro summary::-webkit-details-marker { display: none; }
+.intro details { margin-top: 12px; }
+.intro summary::before { content: "+"; color: var(--accent); margin-right: 8px; }
+.intro details[open] summary::before { content: "−"; }
+.intro summary span { color: var(--accent); margin-left: 10px; }
+.intro summary:hover span { color: var(--bright); }
+.profile { display: flex; align-items: center; gap: 10%; justify-content: center; }
+.profile dl { min-width: 16ch; padding-left: 8%; border-left: 1px dashed var(--edge); }
+.profile dt { color: var(--muted); font: 20px var(--terminal); }
+.profile dd { font-size: 15px; margin-top: 4px; }
+.profile dl div + div { margin-top: 18px; }
+.profile .location-detail { left: auto; right: 0; }
+.avatar { position: relative; width: min(35%, 140px); padding-top: 48px; }
+.greeting {
+  position: absolute; top: 0; left: 50%; width: max-content; translate: -50%;
+  font: 20px var(--terminal); padding: 6px 12px; color: var(--accent); background: var(--panel);
+  border: 1px solid var(--edge);
+}
+.greeting::after { content: ""; position: absolute; left: 45%; bottom: -7px; width: 12px; height: 12px; transform: rotate(45deg); background: var(--panel); border-right: 1px solid var(--edge); border-bottom: 1px solid var(--edge); }
+.avatar:hover .px-wave { animation-duration: 1.8s; }
+@media (max-width: 970px) {
+  #about { gap: 4%; }
+  .profile { gap: 7%; }
+  .profile dl { padding-left: 6%; }
+  .profile dd { font-size: 13px; }
+  .greeting { font-size: 17px; padding: 6px 8px; }
+}
+@media (max-width: 760px) {
+  #about { grid-template-columns: 100%; gap: 32px; }
+  .profile dl { min-width: 0; }
+  .intro summary { font-size: clamp(12px, 3.45vw, 14px); }
+  .intro summary span { margin-left: 2px; }
+}

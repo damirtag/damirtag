@@ -1,0 +1,89 @@
+.summit-game {
+  background: var(--bg);
+  color: var(--soft);
+  user-select: none;
+}
+
+.summit-scene {
+  position: relative;
+  margin: auto;
+  width: min(100%, calc((94dvh - 146px) * 320 / 188));
+}
+
+.summit-game canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+  outline-offset: -2px;
+}
+
+.summit-hud, .summit-controls, .summit-hud > span, .summit-touch,
+.summit-controls button, .summit-overlay strong, .summit-overlay > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summit-hud, .summit-controls {
+  justify-content: space-between;
+  padding-inline: clamp(8px, 2vw, 20px);
+  background: var(--surface);
+}
+
+.summit-hud {
+  height: 40px;
+  font: 400 clamp(16px, 3vw, 21px)/1 var(--terminal);
+  color: var(--bright);
+  border-bottom: 1px solid var(--line);
+}
+
+.summit-hud svg { color: var(--accent); }
+
+.summit-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+
+.summit-overlay strong {
+  color: var(--bright);
+  font: 400 clamp(11px, 2vw, 18px)/1.4 var(--pixel);
+}
+
+.summit-overlay p, .summit-controls { font: 400 13px/1.4 var(--mono); }
+
+.summit-controls {
+  height: 52px;
+  border-top: 1px solid var(--line);
+  justify-content: flex-end;
+}
+
+.summit-controls p { margin-right: auto; }
+.summit-touch { display: none; }
+
+.summit-controls button {
+  height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  color: var(--accent);
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.summit-controls button:active { background: var(--line); }
+.summit-controls button:disabled { opacity: .5; }
+.summit-controls svg { font-size: 20px; }
+
+@media (any-pointer: coarse), (max-width: 680px) {
+  .summit-touch { display: flex; flex: 1; }
+  .summit-touch button { flex: 1; background: var(--panel); border: 1px solid var(--edge); }
+  .summit-controls p { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
+
+@media (max-width: 385px) {
+  .summit-controls, .summit-touch, .summit-hud > span { gap: 4px; }
+  .summit-touch span { display: none; }
+}

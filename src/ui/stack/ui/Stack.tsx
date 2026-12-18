@@ -1,45 +1,103 @@
-import React from "react";
-import {
-    ArrowsLeftRightIcon, AtomIcon, BroadcastIcon, CodeIcon, CubeIcon, DatabaseIcon,
-    FileJsIcon, FilePyIcon, FileSqlIcon, FileTsIcon, GitBranchIcon, GraphIcon,
-    LeafIcon, LightningIcon, PackageIcon, PaperPlaneTiltIcon, PlugsIcon, QueueIcon,
-    StackIcon, SwapIcon, TerminalWindowIcon, TriangleIcon, WindIcon,
-} from "@phosphor-icons/react/ssr";
-import type { Icon } from "@phosphor-icons/react";
+"use client";
 
-const GROUPS: { title: string; items: [string, Icon][] }[] = [
-    { title: "languages", items: [["Go", CodeIcon], ["TypeScript", FileTsIcon], ["Python", FilePyIcon], ["SQL", FileSqlIcon]] },
-    { title: "backend", items: [["NestJS", CubeIcon], ["Node.js", FileJsIcon], ["Gin", LightningIcon], ["GraphQL", GraphIcon], ["gRPC", ArrowsLeftRightIcon], ["REST", PlugsIcon], ["WebSockets", BroadcastIcon]] },
-    { title: "data & messaging", items: [["PostgreSQL", DatabaseIcon], ["Redis", StackIcon], ["MongoDB", LeafIcon], ["Kafka", QueueIcon], ["NATS", PaperPlaneTiltIcon]] },
-    { title: "infra", items: [["Docker", PackageIcon], ["Nginx", SwapIcon], ["Linux", TerminalWindowIcon], ["CI/CD", GitBranchIcon]] },
-    { title: "frontend", items: [["React", AtomIcon], ["Next.js", TriangleIcon], ["Tailwind", WindIcon]] },
-];
+import dynamic from "next/dynamic";
+import { useState } from "react";
+import { CircuitryIcon, ListBulletsIcon, SquaresFourIcon } from "@phosphor-icons/react";
+import { useSite } from "@/shared/Site";
+import { groups, type Technology } from "../catalog";
+import { Mark } from "./Marks";
+import "./stack.css";
 
-export const StackSection: React.FC = () => (
-    <section id="stack" className="w-full py-24">
-        <div className="max-w-5xl mx-auto px-6 w-full">
-            <p className="text-xl text-phos-500 mb-3">02 // stack</p>
-            <h2 className="text-xl md:text-3xl text-white mb-12">TECH I USE</h2>
+const Architecture = dynamic(() => import("./Architecture"), {
+  loading: () => <p className="stack-loading" role="status">Loading simulation…</p>,
+});
 
-            <div className="flex flex-col gap-10">
-                {GROUPS.map((g) => (
-                    <div key={g.title} className="reveal">
-                        <h3 className="text-sm md:text-base text-phos-300 mb-4">&gt; {g.title}</h3>
-                        <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                            {g.items.map(([name, Icon]) => (
-                                <li key={name} className="px-box px-hover group flex items-center gap-3 px-4 py-3">
-                                    <Icon
-                                        size={26}
-                                        weight="duotone"
-                                        className="shrink-0 text-phos-400 transition-transform duration-200 group-hover:scale-110"
-                                    />
-                                    <span className="text-xl text-neutral-200 truncate">{name}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                ))}
+const views = [
+  ["inventory", SquaresFourIcon],
+  ["architecture", CircuitryIcon],
+  ["list", ListBulletsIcon],
+] as const;
+
+function Inventory() {
+  const { sound } = useSite();
+  const [selection, select] = useState<Technology>(groups[2].items[0]);
+  const [preview, show] = useState<Technology>();
+  const [name, type, note] = preview ?? selection;
+  const category = groups.find(group => group.items.some(item => item[0] === name))!.title;
+
+  return (
+    <div className="inventory">
+      <div className="inventory-grid" role="radiogroup" aria-label="Inspect a technology">
+        {groups.map(({ title, items }) => (
+          <div className="inventory-row" key={title} role="group" aria-label={title}>
+            <h3>{title}</h3>
+            <div className="inventory-slots">
+              {items.map(item => (
+                <label
+                  key={item[0]}
+                  data-active={item[0] === name}
+                  onPointerEnter={e => { if (e.pointerType !== "touch") show(item); }}
+                  onPointerLeave={() => show(undefined)}
+                >
+                  <input
+                    type="radio"
+                    name="technology"
+                    value={item[0]}
+                    checked={selection === item}
+                    onFocus={() => show(undefined)}
+                    onChange={() => { select(item); sound(); }}
+                  />
+                  <Mark name={item[0]} />
+                  {item[0]}
+                </label>
+              ))}
             </div>
+          </div>
+        ))}
+      </div>
+      <div className="tech-spec" aria-live="polite" aria-atomic="true">
+        <div className="tech-display"><Mark name={name} /></div>
+        <h3>{name}</h3>
+        <dl>
+          <div><dt>Category</dt><dd>{category}</dd></div>
+          <div><dt>Type</dt><dd>{type}</dd></div>
+          <div><dt>Status</dt><dd>Equipped</dd></div>
+        </dl>
+        <p>{note}</p>
+      </div>
+    </div>
+  );
+}
+
+export function StackSection() {
+  const [view, setView] = useState<typeof views[number][0]>("inventory");
+  const { sound } = useSite();
+
+  return (
+    <section className="wrap stage" id="stack">
+      <p className="section-label">02 // stack</p>
+      <div className="stack-header">
+        <h2>TECH I USE</h2>
+        <div className="stack-views" role="group" aria-label="Stack view">
+          {views.map(([name, Icon]) => (
+            <button key={name} aria-pressed={view === name} onClick={() => { setView(name); sound(); }}>
+              <Icon size={18} aria-hidden="true" /> {name}
+            </button>
+          ))}
         </div>
+      </div>
+      {view === "inventory" && <Inventory />}
+      {view === "architecture" && <Architecture />}
+      {view === "list" && (
+        <dl className="stack-list">
+          {groups.map(({ title, items }) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{items.map(([name]) => <span key={name}>{name}</span>)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </section>
-);
+  );
+}

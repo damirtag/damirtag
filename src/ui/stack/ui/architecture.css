@@ -1,0 +1,116 @@
+.architecture {
+  display: grid;
+  grid-template-areas: "map note" "map log" "actions actions";
+  grid-template-columns: 1fr 34%;
+  gap: 24px 32px;
+}
+.network {
+  --hop-height: 56px;
+  grid-area: map;
+  display: grid;
+  grid-template-columns: 1fr minmax(24px, .85fr) 1fr minmax(24px, .85fr) 1fr;
+  grid-template-rows: 1fr var(--hop-height) 1fr var(--hop-height) 1fr;
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: var(--bg) radial-gradient(var(--line) 1px, transparent 1px) center / 14px 14px;
+}
+.service {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  line-height: 1.4;
+  font-size: 14px;
+  min-height: 85px;
+}
+.service small { color: var(--muted); }
+.service > svg { color: var(--accent); margin-bottom: 5px; }
+.service:hover, .service[aria-pressed="true"] { background: var(--panel); border-color: var(--accent); }
+.service[data-offline="true"], .service[data-offline="true"] > * { color: var(--red); border-color: var(--red); }
+
+.wire {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--edge);
+}
+.wire:hover, .wire[aria-pressed="true"] { color: var(--bright); }
+.wire[data-flowing="true"] { color: var(--accent); }
+.wire span {
+  display: block;
+  position: relative;
+  background: currentColor;
+  height: 2px;
+  width: 100%;
+}
+.wire span::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -4px;
+  border: 5px solid transparent;
+  border-left: 8px solid currentColor;
+  border-right: 0;
+}
+.wire.down span { width: var(--hop-height); transform: rotate(90deg); }
+.wire.left span, .wire.right [data-back="true"] { transform: scaleX(-1); }
+.wire.left [data-back="true"] { transform: none; }
+.wire.down [data-back="true"] { transform: rotate(-90deg); }
+.wire i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: -3px;
+  background: var(--bright);
+  animation: send-packet linear both;
+}
+@keyframes send-packet {
+  from { left: 0; }
+  to { left: calc(100% - 8px); }
+}
+.network-note { grid-area: note; font-size: 14px; min-height: 10em; color: var(--soft); }
+.network-note strong { display: block; color: var(--bright); font: 25px/1.2 var(--terminal); margin-bottom: 8px; }
+.network-log {
+  grid-area: log;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 218px;
+}
+.network-log p { font: 10px/1.6 var(--pixel); margin-bottom: 14px; color: var(--accent); }
+.network-log li::before { content: "> "; color: var(--muted); }
+.network-log li:last-child { color: var(--bright); }
+.network-log [data-error="true"] { color: var(--red); }
+.network-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 12px; }
+.network-actions [aria-pressed]::before { content: ""; width: 8px; height: 8px; border: 1px solid currentColor; }
+.network-actions [aria-pressed="true"]::before { background: currentColor; }
+.network-actions .btn:disabled { color: var(--muted); border-color: var(--line); background: var(--surface); box-shadow: none; }
+
+@container (width < 960px) {
+  .architecture { grid-template-columns: 1fr 310px; gap: 20px; }
+  .network { padding: 14px; grid-template-columns: 1fr .45fr 1fr .45fr 1fr; }
+  .network-log { padding: 14px; }
+  .network-actions .btn { padding: 0 12px; font-size: 13px; }
+}
+@container (width < 780px) {
+  .architecture { grid-template-areas: "map" "note" "actions" "log"; grid-template-columns: 100%; gap: 14px; }
+  .network { --hop-height: 40px; }
+  .network-note { min-height: 8em; font-size: 13px; }
+  .network-note strong { font-size: 22px; margin-bottom: 4px; }
+  .network-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .network-actions .btn { padding: 0 4px; font-size: 12px; }
+  .network-actions .btn:last-child { grid-column: span 2; }
+  .network-log { min-height: 184px; font-size: 12px; }
+}
+@container (width < 420px) {
+  .network { padding: 0; border: 0; grid-template-columns: 1fr .3fr 1fr .3fr 1fr; }
+  .service { min-height: 76px; font-size: 11px; }
+  .service small { font-size: 10px; }
+  .service > svg { width: 22px; height: 22px; }
+  .network-log { padding: 12px; }
+}

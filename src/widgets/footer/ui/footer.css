@@ -1,0 +1,50 @@
+#contact { text-align: center; overflow: clip; }
+#contact .stage { padding-bottom: 12px; }
+#contact h2 { margin-bottom: 18px; }
+.summit { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; color: var(--accent); }
+.summit span { color: var(--soft); }
+.summit svg { color: var(--red); }
+.channels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 46px; }
+.channels a {
+  display: grid; align-items: center; grid-template-columns: auto 1fr auto; gap: 14px;
+  text-align: left; padding: 18px 12px; border-block: 1px solid var(--line); background: var(--surface);
+}
+.channels a:hover { background: var(--panel); border-color: var(--edge); }
+.channels small { display: block; font: 17px var(--terminal); color: var(--muted); }
+.channels svg { color: var(--accent); transition: transform .2s; }
+.channels svg:last-child { color: var(--muted); }
+.channels a:hover svg:last-child { transform: translate(2px, -2px); color: var(--accent); }
+.address { position: relative; font-size: 14px; margin: 16px auto 0; display: inline-flex; align-items: center; }
+.address button { color: var(--accent); }
+.address [role=status] { position: absolute; top: 100%; color: var(--accent); right: 0; }
+.play { margin: clamp(50px, 8vw, 100px) auto; color: var(--soft); }
+.play button {
+  display: inline-block; font: clamp(11px, 1vw, 13px) var(--pixel); color: var(--accent);
+  min-height: 46px; margin-top: 15px;
+}
+.play button:hover { color: var(--text); }
+.play-tap { display: none; }
+.credits { display: flex; align-items: center; gap: 12px; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.credits > * { display: inline-flex; align-items: center; gap: 7px; }
+.credits a, .credits svg { color: var(--accent); }
+.credits a:hover { color: var(--text); }
+.ridge-wrap { overflow: hidden; }
+.ridge-wrap svg { min-width: 760px; }
+@media (pointer: coarse) {
+  .play-tap { display: inline; }
+  .play-key { display: none; }
+}
+@media (max-width: 1100px) {
+  .channels { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .credits { flex-wrap: wrap; justify-content: center; font-size: 12px; }
+  .credits > span:nth-child(2) { order: 1; width: 100%; justify-content: center; }
+  .channels { gap: 10px; margin-top: 28px; }
+  .channels small { display: none; }
+  .channels a { gap: 7px; font-size: 14px; padding: 14px 8px; }
+  .channels svg { width: 19px; }
+  .address { font-size: 13px; }
+  .summit { font-size: 14px; }
+  .summit span { width: 100%; }
+}

@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Press_Start_2P, VT323 } from "next/font/google";
 import "./globals.css";
 
-import { SITE_URL } from "@/shared/site";
+import { SITE_URL } from "@/shared/profile";
 
-// Pixel display font for headings, pixel terminal font for body text.
+// Pixel display font for headings, pixel terminal font for short labels.
 const pressStart = Press_Start_2P({
   variable: "--font-press-start",
   weight: "400",
@@ -103,15 +103,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${pressStart.variable} ${vt323.variable} text-white`}>
+      <body className={`${pressStart.variable} ${vt323.variable}`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
         />
-        {/* Page content sits above the fixed dot grid (body::before) */}
-        <div className="relative" style={{ zIndex: 1 }}>
-          {children}
-        </div>
+        {children}
       </body>
     </html>
   );

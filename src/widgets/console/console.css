@@ -1,0 +1,71 @@
+.site-modal {
+  background: var(--surface); color: var(--text); font: 14px/1.6 var(--mono);
+  margin: auto; width: min(94vw, 670px); max-height: 90dvh; max-width: none;
+  border: 1px solid var(--edge); box-shadow: 5px 5px var(--line); overscroll-behavior: contain;
+  scrollbar-color: var(--edge) transparent; scrollbar-width: thin;
+  animation: reveal .2s ease-out;
+}
+.site-modal::backdrop { background: #000a; }
+.game-modal { width: min(94vw, 900px); max-height: 94dvh; transform-origin: center bottom; animation: expand .24s ease-out; }
+@keyframes expand { from { transform: translateY(12vh) scale(.87); opacity: .2; } }
+.window-bar {
+  padding: 0 4px 0 18px; height: 48px; background: var(--panel);
+  position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--line); color: var(--accent); font: 21px var(--terminal);
+}
+.settings-modal { width: min(94vw, 540px); }
+.settings { padding: clamp(14px, 4vw, 24px); }
+.theme-list { display: flex; gap: 6px; flex-wrap: wrap; margin-block: 12px 20px; }
+.theme-list button {
+  padding: 9px 8px; background: var(--bg); color: var(--accent);
+  border: 1px solid var(--line); font-size: 12px; flex-grow: 1;
+}
+.theme-list button[aria-pressed=true], .theme-list button:hover { border-color: currentColor; background: var(--panel); }
+.option, .gallery summary {
+  display: flex; align-items: center; height: 44px; gap: 10px;
+  width: 100%; color: var(--soft); border-top: 1px solid var(--line);
+}
+.option:hover, .gallery summary:hover, .earned { color: var(--accent); }
+.option span, .gallery summary span { margin-left: auto; }
+.option span { border: 1px solid var(--edge); padding: 3px; width: 36px; }
+.option span::before { content: ""; display: block; width: 12px; height: 12px; background: var(--muted); transition: transform .12s steps(3); }
+.option[aria-checked=true] span::before { background: var(--accent); transform: translateX(16px); }
+.option[aria-checked=true] span { border-color: var(--accent); }
+.gallery { margin-bottom: 20px; }
+.gallery summary::after { content: "+"; }
+.gallery[open] summary::after { content: "−"; }
+.gallery li { display: flex; gap: 9px; align-items: center; padding: 5px 0; }
+.gallery small { display: block; color: var(--muted); }
+.award-notice {
+  pointer-events: none; position: fixed; bottom: 22px; right: 20px; z-index: 21;
+  font: 19px var(--terminal); color: var(--bright);
+}
+.award-notice span { display: block; background: var(--surface); border-left: 3px solid var(--accent); padding: 8px 16px; animation: reveal .2s ease-out; }
+.shell { display: grid; grid-template-rows: minmax(80px, 1fr) auto auto; height: min(460px, calc(86dvh - 48px)); }
+.output { padding: 18px; overflow-y: auto; overflow-wrap: anywhere; white-space: pre-wrap; color: var(--soft); }
+.output:focus-visible { outline-offset: -3px; }
+.output b, .output a, .shell label { color: var(--accent); }
+.output a { text-decoration: underline; text-underline-offset: 3px; }
+.output > div { margin-top: 16px; }
+.output > div > div:first-child { color: var(--text); }
+.shell form { border-top: 1px solid var(--line); padding: 5px 10px 5px 18px; gap: 10px; display: flex; align-items: center; }
+.shell form:focus-within { border-color: var(--edge); }
+.command-line { min-width: 0; flex: 1; position: relative; }
+.command-line input { outline: 0; width: 100%; font-size: 16px; caret-color: var(--accent); }
+.command-line span { display: none; pointer-events: none; position: absolute; left: 0; bottom: 4px; width: 9px; height: 17px; background: var(--accent); }
+.command-line input:focus + span { display: block; }
+.suggestions { display: flex; gap: 5px; padding: 0 12px 12px; overflow-x: auto; }
+.suggestions button { padding: 6px 10px; min-height: 36px; background: var(--panel); color: var(--bright); }
+.suggestions button:hover { color: var(--text); }
+.suggestions button:focus-visible { outline-offset: -2px; }
+.editor { padding: 22px; display: grid; justify-items: start; gap: 40px; }
+.java { color: var(--bright); display: inline-block; line-height: 1; padding-top: 6px; }
+.java span { display: block; animation: steam 1.4s steps(4) infinite; }
+@keyframes steam { to { transform: translateY(-8px); opacity: 0; } }
+.matrix { position: absolute; inset: 48px 0 0; pointer-events: none; overflow: hidden; display: flex; justify-content: space-around; color: var(--accent); }
+.matrix span { writing-mode: vertical-rl; text-orientation: upright; opacity: 0; animation: rain 3s linear; }
+@keyframes rain { from { transform: translateY(-100%); opacity: .5; } to { transform: translateY(100%); opacity: 0; } }
+@media (max-width: 540px) {
+  .shell { font-size: 13px; }
+  .suggestions button { font-size: 12px; padding-inline: 6px; }
+}

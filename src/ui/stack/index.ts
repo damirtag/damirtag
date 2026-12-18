@@ -1,1 +1,2 @@
-export * from "./ui/Stack";
+export { StackSection } from "./ui/Stack";
+export { stackText } from "./catalog";

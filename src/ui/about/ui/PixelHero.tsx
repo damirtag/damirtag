@@ -5,10 +5,10 @@ const PALETTE: Record<string, string> = {
     H: "#2a1d14", // hair
     S: "#e8b48a", // skin
     s: "#b9784f", // mouth
-    G: "#16bc62", // hoodie
-    g: "#0e7841", // hoodie shade
-    L: "#6be8a0", // hoodie stripe
-    P: "#1b3527", // pants
+    G: "var(--accent)", // hoodie
+    g: "var(--edge)", // hoodie shade
+    L: "var(--bright)", // hoodie stripe
+    P: "var(--line)", // pants
     B: "#ededed", // sneakers
     E: "#050d08", // eyes
 };
@@ -38,28 +38,13 @@ const BODY = [
 
 // Raised right arm, waves around the shoulder
 const ARM = ["SS", "SS", "GG", "GG", "GG", "GG"];
-const FLOATERS = ["{ }", "</>", "01", "λ"];
 
-/** Waving pixel me with a speech bubble and drifting code glyphs. */
 export const PixelHero: React.FC = () => (
-    <div className="relative w-44 shrink-0 pt-16" aria-hidden>
-        <div className="px-bubble px-box absolute top-0 left-24 whitespace-nowrap px-3 py-1 text-xl text-phos-300">
-            hi, i&apos;m damir<span className="blink">_</span>
-        </div>
-
-        {FLOATERS.map((f, i) => (
-            <span
-                key={f}
-                className="px-float absolute text-xl text-phos-500"
-                style={{ left: `${[4, 78, 12, 70][i]}%`, top: `${[30, 40, 60, 70][i]}%`, animationDelay: `${i * 1}s` }}
-            >
-                {f}
-            </span>
-        ))}
-
+    <div className="avatar" aria-hidden>
+        <div className="greeting">hi, i&apos;m damir<span className="blink">_</span></div>
         <svg viewBox="0 0 16 22" className="pixel relative w-full h-auto overflow-visible">
-            <rect className="px-shadow px-part" x="4" y="20.4" width="8" height="1" fill="#34d77b" opacity=".3" />
-            <g className="px-bob">
+            <rect className="px-shadow px-part" x="4" y="20.4" width="8" height="1" fill="var(--accent)" opacity=".3" />
+            <g>
                 {pixels(BODY, PALETTE)}
                 <g className="px-blink px-part">
                     <rect x="6" y="6" width="1" height="1" fill={PALETTE.E} />
